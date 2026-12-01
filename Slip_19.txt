@@ -1,0 +1,105 @@
+SLIP 19
+================================================================================
+Q.1 – FULL STACK DEVELOPMENT (REACT.JS)
+================================================================================
+ Question:
+Create react application to design a functional component which will display a list of 10 favorite movies using JSX.
+
+File Name:
+App.jsx
+
+Program:
+import React from "react";
+
+function App() {
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>My 10 Favorite Movies</h2>
+      <ol>
+        <li>3 Idiots</li>
+        <li>Chhichhore</li>
+        <li>Dangal</li>
+        <li>PK</li>
+        <li>Taare Zameen Par</li>
+        <li>Jawan</li>
+        <li>Pathaan</li>
+        <li>Drishyam</li>
+        <li>Shershaah</li>
+        <li>Queen</li>
+      </ol>
+    </div>
+  );
+}
+
+export default App;
+
+How to Run:
+1. Create a React + Vite project: npm create vite@latest my-app -- --template react
+2. Navigate into the folder and install dependencies: cd my-app && npm install
+3. Replace the contents of src/App.jsx with the code above.
+4. Start the development server: npm run dev
+
+================================================================================
+Q.2 – MACHINE LEARNING (PYTHON)
+=======================================
+
+Required Libraries:
+pip install pandas scikit-learn
+
+Required Dataset:
+- Status: External CSV file required (not included in the PDF).
+- Filename: crash.csv
+- Placement: Place crash.csv in the same directory as the Python script.
+- Expected Columns: Age, Speed, Survived (where Survived is 1 for survived and 0 for not survived)
+
+Sample CSV Structure (crash.csv):
+Age,Speed,Survived
+22,45,1
+35,70,0
+28,50,1
+50,85,0
+19,40,1
+42,65,0
+31,55,1
+60,90,0
+
+Program:
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+# Load dataset (ensure crash.csv is in the same folder)
+data = pd.read_csv("crash.csv")
+
+# Select features (Age, Speed) and target (Survived)
+X = data[["Age", "Speed"]]
+y = data["Survived"]
+
+# Split into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train Logistic Regression model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Predict on test data and calculate accuracy
+y_pred = model.predict(X_test)
+print(f"Accuracy: {accuracy_score(y_test, y_pred) * 100:.2f}%")
+
+# Predict survivability for a passenger aged 25 at 60 mph
+new_data = pd.DataFrame([[25, 60]], columns=["Age", "Speed"])
+result = model.predict(new_data)
+
+if result[0] == 1:
+    print("Passenger Survived")
+else:
+    print("Passenger Not Survived")
+
+How to Run:
+1. Ensure crash.csv is placed in the same directory as your script.
+2. Save the code as slip19_q2.py
+3. Install libraries: pip install pandas scikit-learn
+4. Run the script: python slip19_q2.py
